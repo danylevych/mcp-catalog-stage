@@ -1,0 +1,98 @@
+name: Google Analytics Admin
+entryKey: google-analytics-admin
+serverUserType: singleUser
+shortDescription: Read Google Analytics 4 accounts, properties, data streams, custom definitions, and key events through Google's hosted MCP server
+description: |
+  Connect to Google's hosted MCP server for the [Google Analytics Admin API](https://developers.google.com/analytics/devguides/config/admin/v1). Calls use your own Google account and the access it has in Google Analytics.
+
+  ## Features
+  - **Accounts and properties**: Every account and property you can access, and the details of each
+  - **Configuration**: Data streams, custom dimensions and metrics, key events, and data retention settings
+  - **Links and annotations**: Google Ads links and reporting annotations
+
+  ## What you'll need to connect
+  - A **Google account** with access to the Google Analytics 4 properties you want to read.
+  - An administrator must configure a Google OAuth client for this entry. Google publishes no sign-in details for this server, so the OAuth settings also need, under Advanced, the authorization server `https://accounts.google.com` and the scope `https://www.googleapis.com/auth/analytics.readonly`.
+
+  When you connect, Google asks you to sign in and allow read access to your Google Analytics data.
+
+  ## Important considerations
+  - Every tool only reads; nothing in Google Analytics can be changed through this server.
+  - For reports, connect **Google Analytics Data** as well.
+  - Google has not documented this server yet, and it comes with no SLA.
+metadata:
+  categories: "Business"
+icon: https://img.icons8.com/color/96/google-analytics.png
+repoURL: https://developers.google.com/analytics/devguides/config/admin/v1
+runtime: remote
+remoteConfig:
+  fixedURL: https://analyticsadmin.googleapis.com/mcp
+  staticOAuthRequired: true
+toolPreview:
+  - name: list_account_summaries
+    description: Retrieves information about the user's Google Analytics accounts and properties.
+    params:
+      pageSize: Optional. The maximum number of AccountSummary resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum)
+      pageToken: Optional. A page token, received from a previous `ListAccountSummaries` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountSummaries` must match the call that provided the page token.
+  - name: get_property
+    description: Retrieves a single GA Property.
+    params:
+      name: 'Required. The name of the property to lookup. Format: properties/{property_id} Example: "properties/1000"'
+  - name: list_google_ads_links
+    description: Lists GoogleAdsLinks on a property.
+    params:
+      pageSize: Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum).
+      pageToken: Optional. A page token, received from a previous `ListGoogleAdsLinks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGoogleAdsLinks` must match the call that provided the page token.
+      parent: 'Required. Example format: properties/1234'
+  - name: list_reporting_data_annotations
+    description: Lists all Reporting Data Annotations on a property.
+    params:
+      filter: 'Optional. Filter that restricts which reporting data annotations under the parent property are listed. Supported fields are: * ''name'' * `title` * `description` * `annotation_date` * `annotation_date_range` * `color` Additionally, this API provides the following helper functions: * annotation_duration() : the duration that this annotation marks, [durations](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/duration.proto). expect a numeric representation of seconds followed by an `s` suffix. * is_annotation_in_range(start_date, end_date) : if the annotation is in the range specified by the `start_date` and `end_date`. The dates are in ISO-8601 format, for example `2031-06-28`. Supported operations: * `=` : equals * `!=` : not equals * `<` : less than * `>` : greater than * `<=` : less than or equals * `>=` : greater than or equals * `:` : has operator * `=~` : [regular expression](https://github.com/google/re2/wiki/Syntax) match * `!~` : [regular expression](https://github.com/google/re2/wiki/Syntax) does not match * `NOT` : Logical not * `AND` : Logical and * `OR` : Logical or Examples: 1. `title="Holiday Sale"` 2. `description=~"[Bb]ig [Gg]ame.*[Ss]ale"` 3. `is_annotation_in_range("2025-12-25", "2026-01-16") = true` 4. `annotation_duration() >= 172800s AND title:BOGO`'
+      pageSize: Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum)
+      pageToken: Optional. A page token, received from a previous `ListReportingDataAnnotations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReportingDataAnnotations` must match the call that provided the page token.
+      parent: 'Required. Resource name of the property. Format: properties/property_id Example: properties/123'
+  - name: list_data_streams
+    description: Lists DataStreams on a property.
+    params:
+      pageSize: The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum).
+      pageToken: A page token, received from a previous `ListDataStreams` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDataStreams` must match the call that provided the page token.
+      parent: 'Required. Example format: properties/1234'
+  - name: list_properties
+    description: Lists child Properties under the specified parent Account.
+    params:
+      filter: 'Required. An expression for filtering the results of the request. Fields eligible for filtering are: `parent:`(The resource name of the parent account/property) or `ancestor:`(The resource name of the parent account) or `firebase_project:`(The id or number of the linked firebase project). Some examples of filters: ``` | Filter | Description | |-----------------------------|-------------------------------------------| | parent:accounts/123 | The account with account id: 123. | | parent:properties/123 | The property with property id: 123. | | ancestor:accounts/123 | The account with account id: 123. | | firebase_project:project-id | The firebase project with id: project-id. | | firebase_project:123 | The firebase project with number: 123. | ```'
+      pageSize: Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum)
+      pageToken: Optional. A page token, received from a previous `ListProperties` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProperties` must match the call that provided the page token.
+      showDeleted: 'Whether to include soft-deleted (ie: "trashed") Properties in the results. Properties can be inspected to determine whether they are deleted or not.'
+  - name: get_account
+    description: Retrieves a single Account.
+    params:
+      name: 'Required. The name of the account to lookup. Format: accounts/{account} Example: "accounts/100"'
+  - name: list_accounts
+    description: Lists all accounts accessible by the caller.
+    params:
+      pageSize: Optional. The maximum number of resources to return. The service may return fewer than this value, even if there are additional pages. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum)
+      pageToken: Optional. A page token, received from a previous `ListAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccounts` must match the call that provided the page token.
+      showDeleted: 'Whether to include soft-deleted (ie: "trashed") Accounts in the results. Accounts can be inspected to determine whether they are deleted or not.'
+  - name: list_custom_dimensions
+    description: Lists CustomDimensions on a property.
+    params:
+      pageSize: Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum).
+      pageToken: Optional. A page token, received from a previous `ListCustomDimensions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCustomDimensions` must match the call that provided the page token.
+      parent: 'Required. Example format: properties/1234'
+  - name: list_custom_metrics
+    description: Lists CustomMetrics on a property.
+    params:
+      pageSize: The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200 (higher values will be coerced to the maximum).
+      pageToken: A page token, received from a previous `ListCustomMetrics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCustomMetrics` must match the call that provided the page token.
+      parent: 'Required. Example format: properties/1234'
+  - name: list_key_events
+    description: Lists Key Events in the specified parent property.
+    params:
+      pageSize: Optional. The maximum number of resources to return. If unspecified, at most 50 resources will be returned. The maximum value is 200; (higher values will be coerced to the maximum)
+      pageToken: Optional. A page token, received from a previous `ListKeyEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListKeyEvents` must match the call that provided the page token.
+      parent: 'Required. The resource name of the parent property. Example: ''properties/123'''
+  - name: get_data_retention_settings
+    description: Retrieves the singleton data retention settings for this property.
+    params:
+      name: 'Required. The name of the settings to lookup. Format: properties/{property}/dataRetentionSettings Example: "properties/1000/dataRetentionSettings"'
