@@ -1,0 +1,64 @@
+name: WordPress.com
+entryKey: wordpress-com
+serverUserType: singleUser
+shortDescription: Write and manage posts, pages, media, and comments on your WordPress.com and Jetpack sites
+description: |
+  Work with your sites through [WordPress.com's MCP server](https://developer.wordpress.com/docs/mcp/).
+
+  See WordPress.com's [tools reference](https://developer.wordpress.com/docs/mcp/tools-reference/) for current capabilities.
+
+  ## Features
+  - **Content**: Find, write, and edit posts and pages, section by section
+  - **Media**: List, upload, and update images and files in the media library
+  - **Comments, categories, and tags**: Read, reply to, and moderate comments; manage taxonomies
+  - **Site**: Read settings, plugins, themes, activity, backups, and statistics
+  - **Account**: Your profile, notifications, domains, and subscriptions
+
+  ## What you'll need to connect
+  - A **WordPress.com account**. It reaches every WordPress.com site you belong to, and self-hosted sites connected to it through [Jetpack](https://jetpack.com/support/create-better-content-with-jetpack-ai/mcp/).
+
+  When you connect, WordPress.com asks you to sign in and choose the access level: **Read only** or **Full access**. If MCP is off for your account, approving the connection turns it on.
+
+  ## Important considerations
+  - The access level is an account-wide setting that every connected client shares. Change it in your WordPress.com account's MCP settings.
+  - With **Full access**, write tools can delete content and media permanently, change settings, and delete or reset a whole site. Choose **Read only** unless the agent needs to publish.
+  - Reading and changing both go through the `execute` tool, so a tool policy cannot allow one without the other. The access level above is what limits an agent to reading.
+  - WordPress.com asks for confirmation before any change that is not read-only, so the agent checks with you before it publishes or edits.
+  - Self-hosted WordPress sites without Jetpack are not reachable through this server.
+  - Disconnect at [Connected applications](https://wordpress.com/me/security/connected-applications).
+metadata:
+  categories: Business, SaaS & API Integrations
+icon: https://s.w.org/style/images/about/WordPress-logotype-wmark.png
+repoURL: https://developer.wordpress.com/docs/mcp/
+runtime: remote
+remoteConfig:
+  fixedURL: https://public-api.wordpress.com/wpcom/v2/mcp/v1
+toolPreview:
+  - name: search
+    description: 'Finds abilities for creating WordPress.com websites, publishing content, customizing design, and managing sites and accounts. The catalog covers: new sites from a title and optional tagline; posts and pages, drafts and publishing, individual block sections, custom post type content, categories and taxonomy terms; media upload, image generation, and media library management; comments and moderation; theme discovery and switching, block and pattern reference, templates, template parts, menus, navigation, and global styles; site settings and visibility, plugins, collaborator invitations, traffic counts, and activity logs; domains, DNS, nameservers, SSL, email-service DNS setup, plans, and checkout links; account profile, notifications, security information, billing and subscriptions; Jetpack backup diagnostics, downtime monitoring, account protection, connection diagnostics, newsletters, and security scans; WordPress.com support guidance and account or site troubleshooting. Availability depends on permissions, enabled settings, site features, and plans. A target wpcom_site also includes remote: abilities published by that connected site and its plugins. This searches operation descriptions, not site content. Results are paginated summaries or detailed contracts; an empty query returns a category overview. The default readonly=false returns abilities requiring approval; readonly=true returns read-only abilities and those whose readonly_actions run without approval. Remote discovery failures return partial WordPress.com results with a warning. Matching abilities that are turned off in MCP settings, or not enabled for agents on the site, are listed under disabled_matches.'
+    params:
+      detailed: For a nonempty query, false returns names, labels, short descriptions, categories, and confirmation requirements. True returns complete descriptions, input schemas, instructions, and annotations, with at most five results. Empty queries always return the category overview.
+      include_output_schema: Adds each ability's declared output_schema to detailed results, describing its result fields and types. True requires detailed=true. Empty-query overviews contain no schemas.
+      limit: 'Maximum abilities returned for a nonempty query: 1 to 25 when detailed=false (default 10), or 1 to 5 when detailed=true (default 5). Does not limit the empty-query category overview.'
+      offset: Number of matching abilities to skip for a nonempty query, starting at 0. Results include total and has_more for pagination. Does not apply to the empty-query category overview.
+      query: Case-insensitive words matched against ability names, labels, categories, descriptions, and keywords, such as "site create", "pages", "templates", or "DNS". Exact names and labels rank first; partial results identify unmatched terms. An empty string returns all matching names and labels grouped by category, with counts, for the selected site and readonly filter; this overview has no schemas or pagination. Maximum 500 UTF-8 bytes.
+      readonly: Selects one approval classification, including for an empty query. True returns abilities explicitly marked read-only, plus read/write abilities whose readonly_actions run without approval. False (the default) returns abilities requiring approval, including mixed read/write abilities and those without a read-only annotation. False does not mean all abilities; there is no unfiltered value. Results include other_readonly_matches when the other value has matches.
+      wpcom_site: 'Existing target site: a site ID encoded as a string, a domain, or a full site URL. Site IDs and URLs are returned by wpcom/user-sites. Sets the site context for discovery or execution and is required for remote: abilities. Without a site, discovery covers only WordPress.com-defined abilities; account operations and creation of a new website need no existing site. Any site selector also present in the ability input must identify the same site.'
+  - name: describe
+    description: 'Explains the inputs, effects, and results of one to five exact abilities discovered through search, such as creating a website, publishing a post, changing a theme, or inspecting site statistics. Returns each ability''s complete description, input schema with required and optional fields, instructions, annotations, and approval requirements; declared output schemas are optional. Results follow request order and share one target site. Remote: contracts come from that site. This reads contracts without running the abilities. An unavailable name fails the entire request.'
+    params:
+      include_output_schema: Adds the declared output_schema for each ability, describing its result fields and types. False (the default) still includes the full input schema and approval requirements.
+      names: One to five unique name values returned by search, including the full namespace, for example "wpcom-mcp/create-site" or "wpcom/user-sites". These are ability names, not labels or search terms. Names beginning with "remote:" require the wpcom_site where they were discovered. All names in this request share that site context.
+      wpcom_site: 'Existing target site: a site ID encoded as a string, a domain, or a full site URL. Site IDs and URLs are returned by wpcom/user-sites. Sets the site context for discovery or execution and is required for remote: abilities. Without a site, discovery covers only WordPress.com-defined abilities; account operations and creation of a new website need no existing site. Any site selector also present in the ability input must identify the same site.'
+  - name: execute
+    description: 'Runs one discovered ability, from creating a new website or publishing content to changing site design, managing an account, or reading site data. The exact name and input schema come from search with detailed=true or describe. WordPress.com abilities return their own result structure; remote: abilities return the site''s result inside data. Permissions and site access are checked at execution. Explicitly read-only abilities run without approval. Other abilities require approval unless describe reports that the user''s approval bypass applies: the user''s answer in an MCP confirmation form when the client supports one, otherwise user_confirmed. A confirmation form is bound to the requested action, input, and target; declined or cancelled approval leaves the operation unexecuted.'
+    params:
+      input: JSON value matching the selected ability's input_schema. WordPress.com-defined abilities require an object, including {} when there are no input fields. For example, new-site creation accepts {"spec":{"title":"Harbor Oven"}}. Remote abilities may accept an object, array, scalar, or null as declared by their schema; an ability with no input takes null. Ability-specific fields belong here; summary and user_confirmed are separate outer properties.
+      name: Exact name returned by search or describe, including its namespace, for example "wpcom-mcp/create-site". A "remote:" prefix identifies an ability on the specified connected site. Display labels and legacy facade operation names are not accepted.
+      summary: Optional explanation of the intended action, named target, and consequence, shown in the confirmation form and included in the Approval required error, for example "Create a WordPress.com website titled Harbor Oven in Coming Soon mode." At most 500 characters of plain text on one line, without markup. This caller-provided text is not server-verified and does not itself authorize execution.
+      user_confirmed: Set true only after the user accepted this exact change, either by asking for it exactly or by approving what you showed them, including any content you wrote for it.
+      wpcom_site: 'Existing target site: a site ID encoded as a string, a domain, or a full site URL. Site IDs and URLs are returned by wpcom/user-sites. Sets the site context for discovery or execution and is required for remote: abilities. Without a site, discovery covers only WordPress.com-defined abilities; account operations and creation of a new website need no existing site. Any site selector also present in the ability input must identify the same site.'
+  - name: docs
+    description: 'Provides workflow guides by topic ID: edit-account, select-site, connect-jetpack-site, connect-woocommerce-site, create-website, create-content, edit-content. select-site also covers getting started. When skills are available, the index also lists them as skill/ IDs: step-by-step procedures for specific tasks. Empty arguments return topic IDs, kinds, titles and summaries. Selected topics return complete documents with tool usage notes, in request order. This curated library does not list every available capability or search site content.'
+    params:
+      topics: Guide IDs or skill/<slug> IDs from the topic index. Omitting topics, or an empty array, returns the index.

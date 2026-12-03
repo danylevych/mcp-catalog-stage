@@ -1,0 +1,75 @@
+name: Google Analytics Data
+entryKey: google-analytics-data
+serverUserType: singleUser
+shortDescription: Run Google Analytics 4 reports and realtime reports through Google's hosted MCP server
+description: |
+  Connect to Google's hosted MCP server for the [Google Analytics Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). Calls use your own Google account and the access it has in Google Analytics.
+
+  ## Features
+  - **Reports**: Dimensions, metrics, filters, comparisons, and date ranges for a property
+  - **Realtime**: Activity from the last 30 minutes
+  - **Metadata**: Available dimensions and metrics, custom ones included, and which of them can be combined in one report
+
+  ## What you'll need to connect
+  - A **Google account** with access to the Google Analytics 4 properties you want to report on.
+  - An administrator must configure a Google OAuth client for this entry.
+
+  When you connect, Google asks you to sign in and allow access to your Google Analytics data.
+
+  ## Important considerations
+  - Every report needs a property ID, such as `properties/1234`. Connect **Google Analytics Admin** as well so the agent can find your properties itself.
+  - Funnel and conversion reports are not available.
+  - Google has not documented this server yet, and it comes with no SLA.
+metadata:
+  categories: "Business"
+icon: https://img.icons8.com/color/96/google-analytics.png
+repoURL: https://developers.google.com/analytics/devguides/reporting/data/v1
+runtime: remote
+remoteConfig:
+  fixedURL: https://analyticsdata.googleapis.com/mcp/v1
+  staticOAuthRequired: true
+toolPreview:
+  - name: run_report
+    description: Returns a customized report of your Google Analytics event data.
+    params:
+      cohortSpec: Cohort group associated with this request. If there is a cohort group in the request the 'cohort' dimension must be present.
+      comparisons: Optional. The configuration of comparisons requested and displayed. The request only requires a comparisons field in order to receive a comparison column in the response.
+      currencyCode: A currency code in ISO4217 format, such as "AED", "USD", "JPY". If the field is empty, the report uses the property's default currency.
+      dateRanges: Date ranges of data to read. If multiple date ranges are requested, each response row will contain a zero based date range index. If two date ranges overlap, the event data for the overlapping days is included in the response rows for both date ranges. In a cohort request, this `dateRanges` must be unspecified.
+      dimensionFilter: Dimension filters let you ask for only specific dimension values in the report. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter.
+      dimensions: The dimensions requested and displayed.
+      keepEmptyRows: 'If false or unspecified, each row with all metrics equal to 0 will not be returned. If true, these rows will be returned if they are not separately removed by a filter. Regardless of this `keep_empty_rows` setting, only data recorded by the Google Analytics property can be displayed in a report. For example if a property never logs a `purchase` event, then a query for the `eventName` dimension and `eventCount` metric will not have a row eventName: "purchase" and eventCount: 0.'
+      limit: The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination).
+      metricAggregations: Aggregation of metrics. Aggregated metric values will be shown in rows where the dimension_values are set to "RESERVED_(MetricAggregation)". Aggregates including both comparisons and multiple date ranges will be aggregated based on the date ranges.
+      metricFilter: The filter clause of metrics. Applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter.
+      metrics: The metrics requested and displayed.
+      offset: The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination).
+      orderBys: Specifies how rows are ordered in the response. Requests including both comparisons and multiple date ranges will have order bys applied on the comparisons.
+      property: 'A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234'
+      returnPropertyQuota: Toggles whether to return the current state of this Google Analytics property's quota. Quota is returned in [PropertyQuota](#PropertyQuota).
+  - name: get_metadata
+    description: Returns metadata for dimensions and metrics available in reporting methods.
+    params:
+      name: 'Required. The resource name of the metadata to retrieve. This name field is specified in the URL path and not URL parameters. Property is a numeric Google Analytics property identifier. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234/metadata Set the Property ID to 0 for dimensions and metrics common to all properties. In this special mode, this method will not return custom dimensions and metrics.'
+  - name: run_realtime_report
+    description: Returns a customized report of realtime event data for your property.
+    params:
+      dimensionFilter: The filter clause of dimensions. Metrics cannot be used in this filter.
+      dimensions: The dimensions requested and displayed.
+      limit: The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value.
+      metricAggregations: Aggregation of metrics. Aggregated metric values will be shown in rows where the dimension_values are set to "RESERVED_(MetricAggregation)".
+      metricFilter: The filter clause of metrics. Applied at post aggregation phase, similar to SQL having-clause. Dimensions cannot be used in this filter.
+      metrics: The metrics requested and displayed.
+      minuteRanges: The minute ranges of event data to read. If unspecified, one minute range for the last 30 minutes will be used. If multiple minute ranges are requested, each response row will contain a zero based minute range index. If two minute ranges overlap, the event data for the overlapping minutes is included in the response rows for both minute ranges.
+      orderBys: Specifies how rows are ordered in the response.
+      property: 'A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234'
+      returnPropertyQuota: Toggles whether to return the current state of this Google Analytics property's Realtime quota. Quota is returned in [PropertyQuota](#PropertyQuota).
+  - name: check_compatibility
+    description: This compatibility method lists dimensions and metrics that can be added to a report request and maintain compatibility.
+    params:
+      compatibilityFilter: 'Filters the dimensions and metrics in the response to just this compatibility. Commonly used as `”compatibilityFilter”: “COMPATIBLE”` to only return compatible dimensions & metrics.'
+      dimensionFilter: The filter clause of dimensions. `dimensionFilter` should be the same value as in your `runReport` request.
+      dimensions: The dimensions in this report. `dimensions` should be the same value as in your `runReport` request.
+      metricFilter: The filter clause of metrics. `metricFilter` should be the same value as in your `runReport` request
+      metrics: The metrics in this report. `metrics` should be the same value as in your `runReport` request.
+      property: 'A Google Analytics property identifier whose events are tracked. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). `property` should be the same value as in your `runReport` request. Example: properties/1234'
