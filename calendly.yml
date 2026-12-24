@@ -23,3 +23,110 @@ repoURL: https://developer.calendly.com/calendly-mcp-server
 runtime: remote
 remoteConfig:
   fixedURL: https://mcp.calendly.com/
+toolPreview:
+- name: event_types-create_event_type
+  description: Create a new event type
+- name: event_types-update_event_type
+  description: Update event type details
+- name: event_types-list_event_types
+  description: List event types for a user/org
+- name: event_types-get_event_type
+  description: Retrieve event type details
+- name: event_types-list_event_type_available_times
+  description: List available time slots
+- name: event_types-list_event_type_availability_schedule
+  description: List availability schedules
+- name: event_types-update_event_type_availability_schedule
+  description: Update an availability schedule
+- name: locations-list_user_meeting_locations
+  description: List a user's meeting locations
+- name: meetings-list_events
+  description: List scheduled events
+- name: meetings-get_event
+  description: Retrieve event details
+- name: meetings-cancel_event
+  description: Cancel a scheduled event
+- name: meetings-create_invitee
+  description: Create a new booking (Scheduling API)
+- name: meetings-list_event_invitees
+  description: List invitees for an event
+- name: meetings-get_event_invitee
+  description: Get invitee details
+- name: scheduling_links-create_single_use_scheduling_link
+  description: Create a single-use scheduling link from an existing event type without any customization.
+- name: shares-create_share
+  description: Create and customize a single-use scheduling link from an existing event type.
+- name: availability-list_user_availability_schedules
+  description: List user availability schedules
+- name: availability-get_user_availability_schedule
+  description: Get a schedule's details
+- name: availability-list_user_busy_times
+  description: List busy times within a range
+- name: meetings-create_invitee_no_show
+  description: Mark invitee as no-show
+- name: meetings-get_invitee_no_show
+  description: Get no-show details
+- name: meetings-delete_invitee_no_show
+  description: Remove no-show status
+- name: routing_forms-list_routing_forms
+  description: List routing forms. Requires a Calendly Teams plan or higher
+- name: routing_forms-get_routing_form
+  description: Get form details. Requires a Calendly Teams plan or higher
+- name: routing_forms-list_routing_form_submissions
+  description: List form submissions. Requires a Calendly Teams plan or higher
+- name: routing_forms-get_routing_form_submission
+  description: Retrieve a submission. Requires a Calendly Teams plan or higher
+- name: users-get_current_user
+  description: Get the authenticated user
+- name: users-get_user
+  description: Get a specific user by UUID
+- name: organizations-get_organization
+  description: Retrieve org details
+- name: organizations-list_organization_memberships
+  description: List organization members
+- name: organizations-get_organization_membership
+  description: Get membership details
+- name: organizations-list_organization_invitations
+  description: List pending invitations
+- name: organizations-create_organization_invitation
+  description: Invite a user
+- name: organizations-revoke_organization_invitation
+  description: Revoke an invitation
+- name: notetaker-list_recaps
+  description: List meeting recaps. Requires Notetaker on your plan
+- name: notetaker-get_recap
+  description: Get a meeting recap. Requires Notetaker on your plan
+- name: notetaker-get_recap_transcript
+  description: Get a meeting recap transcript, one page per call (offset). Requires Notetaker on your plan
+- name: contacts-list_contacts
+  description: Find contacts and read their details, including contacts in a List or View
+- name: contacts-get_contact
+  description: Get one contact's full details, including custom fields
+- name: contacts-list_custom_fields
+  description: List contact custom field definitions and their valid options
+- name: contacts-create_custom_field
+  description: Create a contact custom field definition
+- name: contacts-create_contact
+  description: Create a contact
+- name: contacts-update_contact
+  description: Update a contact
+- name: contacts-delete_contact
+  description: Permanently delete one contact. This also deletes the contacts merged into it and the contact's photo. You cannot undo a delete.
+- name: contact_lists-get_contact_lists
+  description: List saved contact Lists and Views
+- name: contact_lists-create_contact_list
+  description: Create a static contact List, optionally with initial contacts
+- name: contact_lists-update_contact_list
+  description: Rename a contact List or View. You cannot rename the default All Contacts View.
+- name: contact_lists-add_contacts_to_list
+  description: Add contacts to a static contact List
+- name: contact_lists-remove_contacts_from_list
+  description: Remove contacts from a static contact List without deleting the contacts
+- name: notes-get_notes
+  description: List notes, with optional filters for contacts, reminders, and timestamps
+- name: notes-create_note
+  description: Create a note about a contact, with an optional reminder
+- name: list_calendly_skills
+  description: List available Calendly skills
+- name: load_calendly_skill
+  description: Retrieve a specific Calendly skill
